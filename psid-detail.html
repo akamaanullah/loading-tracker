@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a2733">
+  <title>PSID Ledger · PSID Cargo Tracker</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body data-page="psid-detail">
+<div class="app-shell" id="appShell">
+  <!-- Sidebar + top bar are added by assets/js/app.js  (PHP: include 'partials/sidebar.php' + 'partials/topbar.php') -->
+  <main class="main">
+    <div class="content" id="page">
+      <div id="notFound" class="hidden"></div>
+      <div id="detail" class="hidden">
+        <div class="page-head">
+          <div style="min-width:0">
+            <div class="btn-row" style="gap:8px;margin-bottom:6px" id="dBadges"></div>
+            <h2 class="mono" style="word-break:break-all"><span id="dNumber"></span> <button class="btn btn-ghost btn-sm" id="copyBtn" title="Copy PSID"><svg class="i sm" viewBox="0 0 24 24" data-icon="copy"></svg> Copy</button></h2>
+            <p id="dSub"></p>
+          </div>
+          <div class="btn-row no-print" id="dActions"></div>
+        </div>
+
+        <div id="dAlert"></div>
+
+        <section class="grid g-4 mt-sm" id="dStats"></section>
+
+        <section class="card card-pad mt">
+          <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-end;flex-wrap:wrap">
+            <div><div class="label" style="margin:0">Loaded so far</div><div class="muted small" id="pctText"></div></div>
+            <div class="small bold" id="pctRight"></div>
+          </div>
+          <div class="mt-sm" id="dProgress"></div>
+        </section>
+
+        <section class="grid g-main mt">
+          <div class="card">
+            <div class="card-head"><h3><svg class="i" viewBox="0 0 24 24" data-icon="truck"></svg> Vehicles loaded on this PSID</h3><span class="sub" id="vehCount"></span></div>
+            <div class="table-wrap" id="ledger"></div>
+          </div>
+          <div class="stack">
+            <div class="card">
+              <div class="card-head"><h3><svg class="i" viewBox="0 0 24 24" data-icon="shield"></svg> Customs verification</h3></div>
+              <div class="card-body" id="customsBox"></div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3><svg class="i" viewBox="0 0 24 24" data-icon="info"></svg> PSID details</h3></div>
+              <div class="card-body"><dl class="kv" id="dInfo"></dl></div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3><svg class="i" viewBox="0 0 24 24" data-icon="ban"></svg> Blocked attempts</h3></div>
+              <div id="dBlocked"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/pages/psid-detail.js"></script>
+</body>
+</html>

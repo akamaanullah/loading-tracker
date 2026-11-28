@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a2733">
+  <title>Sign in · PSID Cargo Tracker</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<div class="login">
+  <!-- Left: brand + illustration -->
+  <section class="login-art">
+    <div class="brand">
+      <div class="brand-mark"><svg class="i" viewBox="0 0 24 24"><path d="M10 17h4V5H2v12h3"/><path d="M20 17h2v-3.34a4 4 0 0 0-1.17-2.83L19 9h-5v8h1"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></div>
+      <div><div class="brand-name" style="font-size:19px">PSID Cargo Tracker</div><div class="brand-sub" style="color:#8fb3bf">Customs-paid loading control</div></div>
+    </div>
+    <h1>Every truck checked<br>against its <em>PSID balance.</em></h1>
+    <p class="lead">Enter each vehicle loading, see how much is left on every PSID, and stop the extra truck before it is loaded.</p>
+    <div class="feat">
+      <div><span class="fi" style="background:rgba(19,138,75,.25);color:#7fe0a8"><svg class="i sm" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>Live balance on every PSID</div>
+      <div><span class="fi" style="background:rgba(204,43,43,.25);color:#ff9d9d"><svg class="i sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></svg></span>Blocks over-loading</div>
+      <div><span class="fi" style="background:rgba(236,106,30,.25);color:#ffb27f"><svg class="i sm" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3z"/><path d="M12 9v4M12 17h.01"/></svg></span>Duplicate entry alerts</div>
+      <div><span class="fi" style="background:rgba(15,124,134,.35);color:#8fe3ea"><svg class="i sm" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>Customs paid proof saved</div>
+    </div>
+
+    <!-- Port / cargo illustration -->
+    <svg class="port-art" viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b3140"/><stop offset="1" stop-color="#071f29"/></linearGradient>
+        <pattern id="rib" width="8" height="10" patternUnits="userSpaceOnUse"><rect width="8" height="10" fill="none"/><path d="M4 0v10" stroke="rgba(0,0,0,.18)" stroke-width="2"/></pattern>
+      </defs>
+      <!-- crane -->
+      <g stroke="#2f6f80" stroke-width="5" fill="none" stroke-linecap="round">
+        <path d="M520 250 V70 M600 250 V70 M500 70 H760 M520 120 H600 M520 70 L600 120 M600 70 L520 120"/>
+        <path d="M690 70 V130" stroke-width="2"/>
+      </g>
+      <rect x="676" y="130" width="28" height="10" rx="2" fill="#2f6f80"/>
+      <rect x="664" y="140" width="52" height="26" rx="2" fill="#ec6a1e"/><rect x="664" y="140" width="52" height="26" fill="url(#rib)"/>
+      <!-- container stacks -->
+      <g>
+        <rect x="40" y="190" width="120" height="34" rx="2" fill="#0f7c86"/><rect x="40" y="190" width="120" height="34" fill="url(#rib)"/>
+        <rect x="40" y="224" width="120" height="34" rx="2" fill="#ec6a1e"/><rect x="40" y="224" width="120" height="34" fill="url(#rib)"/>
+        <rect x="162" y="224" width="120" height="34" rx="2" fill="#d9a441"/><rect x="162" y="224" width="120" height="34" fill="url(#rib)"/>
+        <rect x="100" y="156" width="120" height="34" rx="2" fill="#c94f3d"/><rect x="100" y="156" width="120" height="34" fill="url(#rib)"/>
+        <rect x="162" y="190" width="120" height="34" rx="2" fill="#3d5a73"/><rect x="162" y="190" width="120" height="34" fill="url(#rib)"/>
+        <rect x="540" y="200" width="110" height="30" rx="2" fill="#3d5a73"/><rect x="540" y="200" width="110" height="30" fill="url(#rib)"/>
+        <rect x="540" y="230" width="110" height="30" rx="2" fill="#0f7c86"/><rect x="540" y="230" width="110" height="30" fill="url(#rib)"/>
+        <rect x="652" y="230" width="110" height="30" rx="2" fill="#d9a441"/><rect x="652" y="230" width="110" height="30" fill="url(#rib)"/>
+      </g>
+      <!-- ground + road -->
+      <rect x="0" y="258" width="800" height="42" fill="url(#gnd)"/>
+      <path d="M0 280 H800" stroke="#2d5a68" stroke-width="3" stroke-dasharray="22 16"/>
+      <!-- truck -->
+      <g transform="translate(300 196)">
+        <rect x="0" y="6" width="150" height="50" rx="3" fill="#ec6a1e"/><rect x="0" y="6" width="150" height="50" fill="url(#rib)"/>
+        <rect x="0" y="56" width="196" height="8" rx="2" fill="#18323c"/>
+        <path d="M154 18 h26 l16 20 v18 h-42z" fill="#e8eef1"/>
+        <path d="M160 24 h17 l10 13 h-27z" fill="#8fc3cc"/>
+        <circle cx="30" cy="68" r="11" fill="#14262d"/><circle cx="30" cy="68" r="4" fill="#9fb4bc"/>
+        <circle cx="60" cy="68" r="11" fill="#14262d"/><circle cx="60" cy="68" r="4" fill="#9fb4bc"/>
+        <circle cx="172" cy="68" r="11" fill="#14262d"/><circle cx="172" cy="68" r="4" fill="#9fb4bc"/>
+        <text x="75" y="38" text-anchor="middle" font-size="13" font-weight="800" fill="#fff" font-family="Plus Jakarta Sans, sans-serif">TLY-750</text>
+      </g>
+      <!-- floating check badge -->
+      <g transform="translate(330 128)">
+        <rect width="150" height="44" rx="12" fill="#fff"/>
+        <circle cx="22" cy="22" r="12" fill="#138a4b"/><path d="M16 22l4 4 8-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="42" y="19" font-size="10" fill="#6b7d87" font-family="Plus Jakarta Sans, sans-serif" font-weight="600">PSID balance</text>
+        <text x="42" y="34" font-size="13" fill="#12222b" font-family="Plus Jakarta Sans, sans-serif" font-weight="800">900 kg left</text>
+      </g>
+    </svg>
+  </section>
+
+  <!-- Right: sign in -->
+  <section class="login-form">
+    <div class="login-card">
+      <h2>Sign in</h2>
+      <p class="sub">Use your email and password to open the tracker.</p>
+
+      <form id="loginForm" class="stack mt" novalidate autocomplete="on">
+        <div class="field">
+          <label for="email">Email</label>
+          <div class="input-icon">
+            <svg class="i" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+            <input class="input input-lg" style="font-size:16px;font-weight:500" id="email" name="email" type="email" placeholder="e.g. admin@demo" autocomplete="username" required>
+          </div>
+          <div class="err"></div>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="input-icon">
+            <svg class="i" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <input class="input input-lg" style="font-size:16px;font-weight:500;padding-right:48px" id="password" name="password" type="password" placeholder="Your password" autocomplete="current-password" required>
+            <button type="button" class="pw-toggle" id="pwToggle" aria-label="Show password"><svg class="i" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+          <div class="err"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+          <label class="check small"><input type="checkbox" id="remember" checked> Keep me signed in</label>
+          <a href="#" id="forgot" class="small">Forgot password?</a>
+        </div>
+        <button class="btn btn-primary btn-lg btn-block" type="submit" id="loginBtn">Sign in <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+      </form>
+
+      <div class="demo-box">
+        <div class="t">Demo accounts · tap to fill</div>
+        <button class="demo-acc" data-email="admin@demo" type="button">
+          <span class="avatar" style="background:#0d3442">AU</span>
+          <span class="grow"><b>Admin</b><span>admin@demo · demo123 · full access</span></span>
+          <svg class="i sm" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+        <button class="demo-acc" data-email="operator@demo" type="button">
+          <span class="avatar" style="background:#ec6a1e">IK</span>
+          <span class="grow"><b>Operator</b><span>operator@demo · demo123 · Torkham + Karachi</span></span>
+          <svg class="i sm" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+        <button class="demo-acc" data-email="viewer@demo" type="button">
+          <span class="avatar">BA</span>
+          <span class="grow"><b>Viewer</b><span>viewer@demo · demo123 · read only</span></span>
+          <svg class="i sm" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+
+      <div class="credit">Developed by <img src="assets/img/logo.png" alt="Amaanullah"> · amaanullah.com</div>
+    </div>
+  </section>
+</div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/pages/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a2733">
+  <title>Settings · PSID Cargo Tracker</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body data-page="settings">
+<div class="app-shell" id="appShell">
+  <!-- Sidebar + top bar are added by assets/js/app.js  (PHP: include 'partials/sidebar.php' + 'partials/topbar.php') -->
+  <main class="main">
+    <div class="content" id="page">
+      <div class="page-head"><div><h2>Settings</h2><p>Simple rules for the whole system.</p></div></div>
+      <div class="grid g-2">
+        <form class="card" id="setForm" novalidate>
+          <div class="card-head"><h3><svg class="i" viewBox="0 0 24 24" data-icon="settings"></svg> General</h3></div>
+          <div class="card-body stack">
+            <div class="field"><label for="companyName">Company name</label><input class="input" id="companyName"><div class="hint">Shown on printed reports.</div><div class="err"></div></div>
+            <div class="field"><label for="lowBalancePct">Low balance warning at</label><div class="input-suffix"><input class="input num" id="lowBalancePct" type="number" min="1" max="90"><span class="suffix">% left</span></div><div class="hint">PSIDs turn <b class="text-low">amber</b> when this much or less is left.</div><div class="err"></div></div>
+            <div class="field"><label for="verifyUrl">Customs verification link</label><input class="input" id="verifyUrl" placeholder="https://..."><div class="hint">Opened from Customs Check. Change it if the official page changes.</div><div class="err"></div></div>
+            <label class="check" style="justify-content:space-between;align-items:center"><span><b>Block loading when customs is "Not paid"</b><br><span class="muted small">Recommended. Trucks cannot be saved on a Not paid PSID.</span></span><span class="switch"><input type="checkbox" id="blockUnpaid"><span></span></span></label>
+            <label class="check" style="justify-content:space-between;align-items:center"><span><b>Bilty no. is required</b><br><span class="muted small">Make the bilty field compulsory on every loading.</span></span><span class="switch"><input type="checkbox" id="requireBilty"><span></span></span></label>
+          </div>
+          <div class="card-foot"><span class="muted small">Changes are saved in the audit log.</span><button class="btn btn-primary" type="submit"><svg class="i" viewBox="0 0 24 24" data-icon="check"></svg> Save settings</button></div>
+        </form>
+        <div class="stack">
+          <div class="card">
+            <div class="card-head"><h3><svg class="i" viewBox="0 0 24 24" data-icon="database"></svg> Data &amp; backup</h3></div>
+            <div class="card-body stack">
+              <div class="kv" id="dataStats"></div>
+              <div class="btn-row"><button class="btn btn-light" id="backupBtn"><svg class="i" viewBox="0 0 24 24" data-icon="download"></svg> Download backup (JSON)</button></div>
+            </div>
+          </div>
+          <div class="card" style="border-color:var(--bad-200)">
+            <div class="card-head"><h3 class="text-bad"><svg class="i" viewBox="0 0 24 24" data-icon="refresh"></svg> Reset demo</h3></div>
+            <div class="card-body"><p class="muted">Remove all changes made in this demo and load the sample data again.</p><button class="btn btn-bad mt-sm" id="resetBtn">Reset demo data</button></div>
+          </div>
+          <div class="card card-pad"><div class="label">About</div><p class="small muted">PSID Cargo Tracker · demo UI v1.0<br>Developed by Amaanullah · amaanullah.com · +92 319 6935307</p></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/pages/settings.js"></script>
+</body>
+</html>

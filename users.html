@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a2733">
+  <title>Users & Roles · PSID Cargo Tracker</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body data-page="users">
+<div class="app-shell" id="appShell">
+  <!-- Sidebar + top bar are added by assets/js/app.js  (PHP: include 'partials/sidebar.php' + 'partials/topbar.php') -->
+  <main class="main">
+    <div class="content" id="page">
+      <div class="page-head">
+        <div><h2>Users &amp; roles</h2><p>Who can sign in, what they can do, and which locations they see.</p></div>
+        <div class="btn-row"><button class="btn btn-primary" id="addBtn"><svg class="i" viewBox="0 0 24 24" data-icon="plus"></svg> Add user</button></div>
+      </div>
+      <section class="grid g-3 mb" id="roleCards"></section>
+      <div class="card">
+        <div class="filters"><div class="search input-icon"><svg class="i" viewBox="0 0 24 24" data-icon="search"></svg><input class="input" id="q" type="search" placeholder="Search name or email..."></div>
+          <select class="input" id="fRole"><option value="">All roles</option><option value="admin">Admin</option><option value="operator">Operator</option><option value="viewer">Viewer</option></select></div>
+        <div class="table-wrap"><table class="table table-cards" id="tbl"></table></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/pages/users.js"></script>
+</body>
+</html>

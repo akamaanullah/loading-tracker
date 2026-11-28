@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a2733">
+  <title>Dashboard · PSID Cargo Tracker</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body data-page="dashboard">
+<div class="app-shell" id="appShell">
+  <!-- Sidebar + top bar are added by assets/js/app.js  (PHP: include 'partials/sidebar.php' + 'partials/topbar.php') -->
+  <main class="main">
+    <div class="content" id="page">
+      <section class="welcome">
+        <div>
+          <h2 id="greet">Welcome</h2>
+          <p id="greetSub">Here is today's loading summary.</p>
+        </div>
+        <div class="btn-row" id="welcomeActions"></div>
+        <svg class="w-art" viewBox="0 0 320 120" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+          <rect x="150" y="62" width="70" height="26" rx="2" fill="#ec6a1e" opacity=".9"/><rect x="222" y="62" width="70" height="26" rx="2" fill="#0f7c86"/>
+          <rect x="186" y="34" width="70" height="26" rx="2" fill="#d9a441" opacity=".85"/><rect x="150" y="90" width="142" height="30" rx="2" fill="#3d5a73"/>
+          <path d="M296 120V10M296 10H200M296 30L260 10" stroke="#2f7f91" stroke-width="4" fill="none"/>
+        </svg>
+      </section>
+
+      <section class="card card-pad mt" id="quickCheck">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px">
+          <div><h3 style="font-size:16px">Quick PSID balance check</h3><p class="muted small">Type or paste a PSID number to see how much is left.</p></div>
+        </div>
+        <div class="ac" id="qcWrap">
+          <div class="input-icon"><svg class="i" viewBox="0 0 24 24" data-icon="search"></svg><input class="input input-lg" id="qcInput" inputmode="numeric" placeholder="e.g. 20017160020261101" autocomplete="off"></div>
+          <div class="ac-list hidden" id="qcList"></div>
+        </div>
+        <div id="qcResult" class="mt-sm"></div>
+      </section>
+
+      <section class="grid g-4 mt" id="stats"></section>
+
+      <section class="grid g-main mt">
+        <div class="card">
+          <div class="card-head"><h3>Trucks loaded · last 7 days</h3><span class="sub" id="chartSub"></span></div>
+          <div class="card-body"><div id="chart7"></div></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Needs attention</h3><a href="psid-list.html?f=low" class="small">See all</a></div>
+          <div id="attention"></div>
+        </div>
+      </section>
+
+      <section class="grid g-2 mt">
+        <div class="card">
+          <div class="card-head"><h3>Latest loadings</h3><a href="loading-list.html" class="small">Open register</a></div>
+          <div id="recent"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Blocked attempts</h3><span class="sub">Trucks stopped by the system</span></div>
+          <div id="blocked"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/pages/dashboard.js"></script>
+</body>
+</html>

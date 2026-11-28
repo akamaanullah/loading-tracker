@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a2733">
+  <title>My Profile · PSID Cargo Tracker</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body data-page="profile">
+<div class="app-shell" id="appShell">
+  <!-- Sidebar + top bar are added by assets/js/app.js  (PHP: include 'partials/sidebar.php' + 'partials/topbar.php') -->
+  <main class="main">
+    <div class="content" id="page">
+      <div class="page-head"><div><h2>My profile</h2><p>Your account details and password.</p></div></div>
+      <div class="grid g-main">
+        <div class="stack">
+          <div class="card card-pad" id="who"></div>
+          <form class="card" id="pwForm" novalidate>
+            <div class="card-head"><h3><svg class="i" viewBox="0 0 24 24" data-icon="lock"></svg> Change password</h3></div>
+            <div class="card-body form-grid">
+              <div class="field full"><label for="cur">Current password</label><input class="input" id="cur" type="password" autocomplete="current-password"><div class="err"></div></div>
+              <div class="field"><label for="np">New password</label><input class="input" id="np" type="password" autocomplete="new-password"><div class="hint">At least 6 characters.</div><div class="err"></div></div>
+              <div class="field"><label for="np2">Repeat new password</label><input class="input" id="np2" type="password" autocomplete="new-password"><div class="err"></div></div>
+            </div>
+            <div class="card-foot"><span></span><button class="btn btn-primary" type="submit">Update password</button></div>
+          </form>
+        </div>
+        <div class="card"><div class="card-head"><h3><svg class="i" viewBox="0 0 24 24" data-icon="history"></svg> My recent activity</h3></div><div id="mine"></div></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/pages/profile.js"></script>
+</body>
+</html>

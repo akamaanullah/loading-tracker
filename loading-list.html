@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a2733">
+  <title>Loading Register · PSID Cargo Tracker</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body data-page="loading-list">
+<div class="app-shell" id="appShell">
+  <!-- Sidebar + top bar are added by assets/js/app.js  (PHP: include 'partials/sidebar.php' + 'partials/topbar.php') -->
+  <main class="main">
+    <div class="content" id="page">
+      <div class="page-head">
+        <div><h2>Loading register</h2><p>All vehicle loadings, in the same columns as your Excel sheet.</p></div>
+        <div class="btn-row" id="headActions"></div>
+      </div>
+      <div class="card">
+        <div class="filters">
+          <div class="search input-icon"><svg class="i" viewBox="0 0 24 24" data-icon="search"></svg><input class="input" id="q" type="search" placeholder="Search vehicle, PSID, item, bilty..."></div>
+          <label class="date-f"><span>From</span><input class="input" id="dFrom" type="date" aria-label="From date"></label>
+          <label class="date-f"><span>To</span><input class="input" id="dTo" type="date" aria-label="To date"></label>
+          <select class="input" id="fItem" aria-label="Item"><option value="">All items</option></select>
+          <select class="input" id="fCustoms" aria-label="Customs"><option value="">Any customs status</option><option value="paid">Customs paid</option><option value="pending">Not verified</option><option value="not_paid">Not paid</option></select>
+          <select class="input" id="fStatus" aria-label="Status"><option value="active">Active entries</option><option value="cancelled">Cancelled entries</option><option value="">All entries</option></select>
+          <button class="btn btn-ghost btn-sm" id="clearF">Clear filters</button>
+        </div>
+        <div class="table-wrap"><table class="table excel table-cards" id="tbl"></table></div>
+        <div class="pager" id="pager"></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/pages/loading-list.js"></script>
+</body>
+</html>

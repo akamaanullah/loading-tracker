@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a2733">
+  <title>Add PSID · PSID Cargo Tracker</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body data-page="psid-new">
+<div class="app-shell" id="appShell">
+  <!-- Sidebar + top bar are added by assets/js/app.js  (PHP: include 'partials/sidebar.php' + 'partials/topbar.php') -->
+  <main class="main">
+    <div class="content" id="page">
+      <div class="page-head">
+        <div><h2 id="formTitle">Add a new PSID</h2><p>Save the PSID once. Every truck loaded on it will reduce its balance.</p></div>
+        <a href="psid-list.html" class="btn btn-light"><svg class="i" viewBox="0 0 24 24" data-icon="arrowLeft"></svg> Back to list</a>
+      </div>
+      <div class="grid g-main">
+        <form class="card" id="psidForm" novalidate>
+          <div class="card-head"><h3><svg class="i" viewBox="0 0 24 24" data-icon="psid"></svg> PSID details</h3><span class="sub">Fields with <span class="text-bad">*</span> are required</span></div>
+          <div class="card-body">
+            <div class="form-grid">
+              <div class="field full">
+                <label for="number">PSID number <span class="req">*</span></label>
+                <div class="input-icon"><svg class="i" viewBox="0 0 24 24" data-icon="hash"></svg><input class="input input-lg mono" id="number" inputmode="numeric" maxlength="24" placeholder="Paste or type the PSID number" autocomplete="off"></div>
+                <div class="hint">Only digits. Usually 17 to 20 digits. The system will stop a PSID that is already saved.</div>
+                <div class="err"></div>
+              </div>
+              <div class="field">
+                <label for="date">PSID date <span class="req">*</span></label>
+                <input class="input" id="date" type="date">
+                <div class="err"></div>
+              </div>
+              <div class="field">
+                <label for="locationId">Location <span class="req">*</span></label>
+                <select class="input" id="locationId"></select>
+                <div class="err"></div>
+              </div>
+              <div class="field">
+                <label for="itemId">Item / cargo <span class="req">*</span></label>
+                <select class="input" id="itemId"><option value="">Choose item...</option></select>
+                <div class="hint" id="unitHint">Each item has one fixed unit.</div>
+                <div class="err"></div>
+              </div>
+              <div class="field">
+                <label for="paidQty">Total paid quantity <span class="req">*</span></label>
+                <div class="input-suffix"><input class="input num" id="paidQty" type="number" min="1" step="any" inputmode="decimal" placeholder="e.g. 1000"><span class="suffix" id="unitSuffix">unit</span></div>
+                <div class="hint">The quantity customs duty was paid for.</div>
+                <div class="err"></div>
+              </div>
+              <div class="field">
+                <label for="party">Party / importer name</label>
+                <input class="input" id="party" placeholder="Optional">
+              </div>
+              <div class="field">
+                <label for="gdNo">GD / document no.</label>
+                <input class="input" id="gdNo" placeholder="Optional">
+              </div>
+              <div class="field full">
+                <label>Customs status</label>
+                <div class="radio-cards" id="customsCards">
+                  <label class="radio-card on"><input type="radio" name="customs" value="pending" checked><strong><span class="role-dot" style="background:#4a5d6a"></span>Not verified yet</strong><span>Check later in Customs Check.</span></label>
+                  <label class="radio-card"><input type="radio" name="customs" value="paid"><strong><span class="role-dot" style="background:#138a4b"></span>Paid</strong><span>Already checked on the customs page.</span></label>
+                  <label class="radio-card"><input type="radio" name="customs" value="not_paid"><strong><span class="role-dot" style="background:#cc2b2b"></span>Not paid</strong><span>Loading will be blocked.</span></label>
+                </div>
+              </div>
+              <div class="field full">
+                <label for="verifyLink">Verification link</label>
+                <div class="input-icon"><svg class="i" viewBox="0 0 24 24" data-icon="external"></svg><input class="input" id="verifyLink" placeholder="https://..."></div>
+                <div class="hint">The page where you check if customs is paid. Default comes from Settings.</div>
+              </div>
+              <div class="field full">
+                <label for="notes">Notes</label>
+                <textarea class="input" id="notes" placeholder="Anything the team should know (optional)"></textarea>
+              </div>
+            </div>
+          </div>
+          <div class="card-foot">
+            <a href="psid-list.html" class="btn btn-light">Cancel</a>
+            <div class="btn-row">
+              <button type="submit" class="btn btn-light" data-next="new" id="saveNew">Save &amp; add another</button>
+              <button type="submit" class="btn btn-primary btn-lg" data-next="view" id="saveBtn"><svg class="i" viewBox="0 0 24 24" data-icon="check"></svg> Save PSID</button>
+            </div>
+          </div>
+        </form>
+        <aside class="stack">
+          <div class="card card-pad" id="preview">
+            <div class="label">Preview</div>
+            <div class="psid-no mt-sm" id="pvNumber">----</div>
+            <div class="muted small" id="pvItem">Choose an item</div>
+            <div class="mt"><div class="muted small">Balance at start</div><div class="big-bal" id="pvQty">0 <small>unit</small></div></div>
+            <div class="progress lg mt-sm"><span style="width:0%"></span></div>
+            <div class="progress-meta"><span>Loaded 0</span><span>100% left</span></div>
+          </div>
+          <div class="alert alert-info"><svg class="i" viewBox="0 0 24 24" data-icon="info"></svg><div><strong>How the balance works</strong>Balance = paid quantity − all trucks loaded. When it reaches 0, the next truck is blocked.</div></div>
+        </aside>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/pages/psid-new.js"></script>
+</body>
+</html>
